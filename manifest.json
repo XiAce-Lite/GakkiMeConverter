@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Gakki.me → ChordPro",
+  "version": "1.0.0",
+  "description": "楽器.me のコード譜ページを ChordPro 形式に変換し、クリップボードへコピーします。",
+  "permissions": ["storage", "tabs", "activeTab", "clipboardWrite"],
+  "host_permissions": ["https://gakufu.gakki.me/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://gakufu.gakki.me/*"],
+      "js": ["lib/gakki_convert.js", "content_gakki.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Gakki.me → ChordPro",
+    "default_popup": "popup.html"
+  }
+}
